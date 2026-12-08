@@ -7,6 +7,35 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="650" Width="800">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <Button Margin="5" Content="JSON fájl feldolgozása" Click="feldolgozas"/>
+            <Label Content="Cím:"/>
+            <TextBox Margin="5" x:Name="cim"/>
+            <Label Content="Szerzők (vesszővel elválasztva):"/>
+            <TextBox Margin="5" x:Name="szerzok"/>
+            <Label Content="Kiadó neve:"/>
+            <TextBox Margin="5" x:Name="kiadonev"/>
+            <Label Content="Kiadás éve:"/>
+            <TextBox Margin="5" x:Name="kiadasev"/>
+            <Label Content="Ország:"/>
+            <TextBox Margin="5" x:Name="orszag"/>
+            <Label Content="Oldalszám:"/>
+            <TextBox Margin="5" x:Name="oldalszam"/>
+            <Label Content="Kategóriák (vesszővel elválasztva):"/>
+            <TextBox Margin="5" x:Name="kategoriak"/>
+            <Label Content="Ár (Ft):"/>
+            <TextBox Margin="5" x:Name="ar"/>
+            <CheckBox Margin="5" x:Name="elkeszult" Content="Elkészült"/>
+
+            <Button Margin="5" Content="Hozzáadás" Click="hozzaadas"/>
+            <Button Margin="5" Content="Törlés" Click="torles"/>
+            <Button Margin="5" Content="Módosítás" Click="modositas"/>
+
+        </StackPanel>
+        <DataGrid IsReadOnly="True" x:Name="dg" Grid.Column="1" SelectionChanged="betoltes"/>
     </Grid>
 </Window>
