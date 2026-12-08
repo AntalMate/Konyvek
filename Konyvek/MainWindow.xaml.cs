@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
 
 namespace Konyvek
 {
@@ -17,13 +18,21 @@ namespace Konyvek
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Konyv> konyvek = new List<Konyv>();
         public MainWindow()
         {
             InitializeComponent();
+            dg.AutoGeneratingColumn += (s, e) =>
+            {
+                if (e.PropertyName == "szerzok" || e.PropertyName == "kategoriak")
+                    e.Cancel = true;
+            };
         }
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
-            
+            string jsonfile = File.ReadAllText("konyvek.json");
+            konyvek = JsonSerializer.Deserialize<List<Konyv>>(jsonfile);
+            dg.ItemsSource = konyvek;
         }
 
         private void hozzaadas(object sender, RoutedEventArgs e)
