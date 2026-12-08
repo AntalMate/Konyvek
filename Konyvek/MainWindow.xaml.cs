@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,7 +11,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.IO;
 
 namespace Konyvek
 {
@@ -18,6 +19,16 @@ namespace Konyvek
     /// </summary>
     public partial class MainWindow : Window
     {
+        private void kiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<List<Konyv>>(konyvek, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
         List<Konyv> konyvek = new List<Konyv>();
         public MainWindow()
         {
@@ -42,7 +53,12 @@ namespace Konyvek
 
         private void torles(object sender, RoutedEventArgs e)
         {
-            
+            if (dg.SelectedItem is Konyv)
+            {
+                konyvek.Remove((Konyv)dg.SelectedItem);
+                dg.Items.Refresh();
+                kiiras();
+            }
         }
 
         private void modositas(object sender, RoutedEventArgs e)
