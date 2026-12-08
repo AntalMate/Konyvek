@@ -79,12 +79,34 @@ namespace Konyvek
 
         private void modositas(object sender, RoutedEventArgs e)
         {
-            
+            if (dg.SelectedItem is Konyv)
+            {
+                try
+                {
+                    konyvek[dg.SelectedIndex] = ujkonyv();
+                    dg.Items.Refresh();
+                    kiiras();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
         {
-            
+            if (dg.SelectedItem is not Konyv k) return;
+
+            cim.Text = k.cim;
+            szerzok.Text = k.szerzokSzoveg;
+            kiadonev.Text = k.kiado.nev;
+            kiadasev.Text = k.kiado.kiadas_ev.ToString();
+            orszag.Text = k.kiado.orszag;
+            oldalszam.Text = k.oldalszam.ToString();
+            kategoriak.Text = k.kategoriakSzoveg;
+            ar.Text = k.ar.ToString();
+            elkeszult.IsChecked = k.elkeszult;
         }
     }
 }
