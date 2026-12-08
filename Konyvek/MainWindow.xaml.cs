@@ -46,9 +46,25 @@ namespace Konyvek
             dg.ItemsSource = konyvek;
         }
 
+        private Konyv ujkonyv()
+        {
+            Kiado kiado = new Kiado(kiadonev.Text, int.Parse(kiadasev.Text), orszag.Text);
+            return new Konyv(cim.Text, szerzok.Text.Split(", ").ToList(), kiado, int.Parse(oldalszam.Text), kategoriak.Text.Split(", ").ToList(), int.Parse(ar.Text), elkeszult.IsChecked == true);
+        }
+
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
-            
+            try
+            {
+                konyvek.Add(ujkonyv());
+                dg.ItemsSource = konyvek;
+                dg.Items.Refresh();
+                kiiras();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void torles(object sender, RoutedEventArgs e)
